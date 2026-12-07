@@ -22,18 +22,25 @@ window.NLXH_REFERENCES = {
       note: "Đề minh họa của Trường Đại học Sư phạm Thành phố Hồ Chí Minh. Câu 2 ở trang 7."
     },
     {
-      id: "do-dang-tuyen",
-      title: "Đề và hướng dẫn chấm cuối kỳ I môn Ngữ văn lớp 12",
-      organization: "Trường THPT Đỗ Đăng Tuyển",
-      url: "https://thptdodangtuyen.edu.vn/ho-so-ca-nhan/doan-thi-bich-ha/tra-bai-kt-cuoi-ki-1-khoi-12-tiet-51-9038.html?download=1&id=0#page=22",
-      note: "Tài liệu trả bài do trường đăng. Mục nghị luận xã hội về việc người trẻ bước ra khỏi vùng an toàn đi kèm hướng dẫn chấm."
+      id: "vung-an-toan-luyen",
+      title: "Bài tập nghỉ lễ 30.4 · Đề và gợi ý về vùng an toàn",
+      organization: "Tài liệu luyện tập đăng trên Scribd",
+      url: "https://www.scribd.com/document/872992713/Bai-T%E1%BA%ADp-Ngh%E1%BB%89-L%E1%BB%85-30-4",
+      note: "Tìm phần Viết, Câu 2, lựa chọn số 2. Đây là bản luyện cùng câu lệnh với tài liệu trả bài từng liên kết trên web. Biểu điểm ở đây thuộc bản luyện này."
     },
     {
       id: "lam-dong-2025",
       title: "Đề thi thử tốt nghiệp THPT 2025 môn Ngữ văn tại Lâm Đồng",
-      organization: "Thư Viện Pháp Luật",
-      url: "https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/full-dap-an-de-thi-thu-tot-nghiep-thpt-2025-lam-dong-ra-sao-thi-tot-nghiep-thpt-co-bao-nhieu-mon-th-868587-217421.html",
-      note: "Bản đăng lại đề thi thử kèm gợi ý làm bài. Tìm đề và phần gợi ý cho Câu 2 của mục Viết."
+      organization: "Sở Giáo dục và Đào tạo Lâm Đồng, bản đăng lại trên VnDoc",
+      url: "https://vndoc.com/de-thi-thu-tot-nghiep-thpt-2025-mon-ngu-van-so-gd-dt-lam-dong-344858",
+      note: "Đề thi ngày 22/5/2025. Xem Câu 2 phần Viết."
+    },
+    {
+      id: "lam-dong-2025-cham",
+      title: "Hướng dẫn chấm thi thử tốt nghiệp THPT 2025 môn Ngữ văn tại Lâm Đồng",
+      organization: "Sở Giáo dục và Đào tạo Lâm Đồng, bản đăng lại trên Scribd",
+      url: "https://www.scribd.com/document/968780123/Huong-dan-cham-Ngu-van-LAM-%C4%90%E1%BB%92NG",
+      note: "Xem Câu 2 phần Viết ở trang 3–4. Hướng dẫn chấm cho 0 điểm ở riêng mục hình thức và dung lượng nếu bài dưới 400 hoặc trên 800 chữ."
     },
     {
       id: "van-hay-chu-tot",
@@ -92,6 +99,20 @@ window.NLXH_REFERENCES = {
       note: "Bài báo toàn văn, một trong các nguồn gợi ý của đề sơ tuyển Văn hay Chữ tốt Bảng C."
     },
     {
+      id: "tuoi-tre-ai",
+      title: "AI: Trợ thủ hay ‘sát thủ’?",
+      organization: "Tuổi Trẻ Online",
+      url: "https://tuoitre.vn/ai-tro-thu-hay-sat-thu-2023121308422849.htm",
+      note: "Một nhan đề trong đề sơ tuyển. Đọc các ý kiến về mặt lợi và rủi ro rồi xác định vấn đề em muốn bàn."
+    },
+    {
+      id: "vietnamplus-ai",
+      title: "Trí tuệ nhân tạo có thể trở thành ‘người bạn tốt nhất’ của con người",
+      organization: "VietnamPlus · Thông tấn xã Việt Nam",
+      url: "https://www.vietnamplus.vn/tri-tue-nhan-tao-co-the-tro-thanh-nguoi-ban-tot-nhat-cua-con-nguoi-post943845.vnp",
+      note: "Một nhan đề trong đề sơ tuyển. Những đánh giá trong bài đến từ đại diện một doanh nghiệp tại hội chợ công nghiệp."
+    },
+    {
       id: "purdue-toulmin",
       title: "Toulmin Argument",
       organization: "Purdue Online Writing Lab",
@@ -139,42 +160,42 @@ window.NLXH_REFERENCES = {
       id: "khang-dinh-ban-than",
       title: "Người trẻ khẳng định bản thân",
       sourceId: "hsca-2025",
-      task: "Viết khoảng 600 chữ bày tỏ quan điểm về cách người trẻ hiện nay tự khẳng định bản thân. Nêu rõ em hiểu sự khẳng định ấy qua những biểu hiện nào.",
+      task: "Viết bài luận khoảng 600 chữ bày tỏ ý kiến về việc người trẻ hiện nay tự khẳng định bản thân.",
       skills: ["Giải thích khái niệm bằng biểu hiện cụ thể", "Phân biệt năng lực và sự chú ý", "Nêu quan điểm có giới hạn"]
     },
     {
       id: "vung-an-toan",
       title: "Bước ra khỏi vùng an toàn",
-      sourceId: "do-dang-tuyen",
-      task: "Viết khoảng 600 chữ trình bày quan điểm về việc người trẻ bước ra khỏi vùng an toàn. Cân nhắc cả cơ hội và rủi ro, rồi chỉ ra điều kiện để một lựa chọn mới mang lại giá trị.",
+      sourceId: "vung-an-toan-luyen",
+      task: "Từ những cơ hội và thách thức khi đất nước đổi thay, viết khoảng 600 chữ trình bày suy nghĩ về việc người trẻ nên bước ra khỏi vùng an toàn của mình.",
       skills: ["Cân nhắc lợi ích và rủi ro", "Phản biện bằng điều kiện và ngoại lệ", "Đề xuất bước đi khả thi"]
     },
     {
       id: "ap-luc-nguoi-tre",
       title: "Cách người trẻ vượt qua áp lực",
       sourceId: "lam-dong-2025",
-      task: "Viết khoảng 600 chữ bàn về cách người trẻ ứng phó với áp lực trong đời sống hiện đại. Chọn một tình huống cụ thể để giải thích giải pháp có thể phát huy tác dụng như thế nào.",
+      task: "Từ gợi dẫn về áp lực trong nhịp sống hiện đại, viết bài nghị luận khoảng 600 chữ trình bày suy nghĩ về cách người trẻ vượt qua áp lực.",
       skills: ["Xác định nguyên nhân cụ thể", "Giải thích cơ chế của giải pháp", "Xem xét vai trò của môi trường hỗ trợ"]
     },
     {
       id: "tuong-lai-toi-va-ai",
       title: "Tương lai – Tôi và AI",
       sourceId: "van-hay-chu-tot",
-      task: "Từ ba nhan đề báo trong đề sơ tuyển, viết khoảng 600 chữ với nhan đề Tương lai – Tôi và AI. Trình bày từ góc nhìn của người trẻ và nêu rõ em muốn AI hỗ trợ điều gì trong tương lai.",
+      task: "Từ ba nhan đề báo trong đề sơ tuyển và góc nhìn của một người trẻ, viết bài nghị luận khoảng 600 chữ với nhan đề Tương lai – Tôi và AI.",
       skills: ["Đọc các góc nhìn khác nhau", "Phân biệt hỗ trợ và lệ thuộc", "Nêu giới hạn bằng tình huống cụ thể"]
     },
     {
       id: "tuoi-tre-sang-tao",
       title: "Tuổi trẻ và khả năng sáng tạo",
       sourceId: "lgh-sang-tao",
-      task: "Viết khoảng 600 chữ trình bày suy nghĩ về sự sáng tạo của tuổi trẻ hiện nay. Em có thể chọn một môi trường gần gũi như lớp học hoặc địa phương để làm rõ cách một ý tưởng mới tạo ra giá trị.",
+      task: "Viết bài nghị luận khoảng 600 chữ trình bày suy nghĩ về sự sáng tạo của tuổi trẻ hiện nay.",
       skills: ["Thu hẹp phạm vi vấn đề", "Làm rõ tính mới và tính hữu ích", "Chọn bằng chứng có thể kiểm tra"]
     },
     {
       id: "lac-quan-tuoi-tre",
       title: "Tuổi trẻ và tinh thần lạc quan",
       sourceId: "lgh-lac-quan",
-      task: "Từ ngữ liệu Bài ca Trường Sơn và thực tiễn đời sống, viết khoảng 600 chữ bàn về tinh thần lạc quan của tuổi trẻ. Giải thích tinh thần đó có thể chuyển thành hành động như thế nào trước khó khăn.",
+      task: "Từ ngữ liệu Bài ca Trường Sơn của Gia Dũng và thực tiễn đời sống, viết bài nghị luận khoảng 600 chữ bàn về tinh thần lạc quan của tuổi trẻ.",
       skills: ["Kết nối ngữ liệu với đời sống", "Trả lời ý kiến trái chiều", "Chỉ rõ hành động và kết quả"]
     },
     {

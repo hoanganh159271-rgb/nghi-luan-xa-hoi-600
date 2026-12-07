@@ -10,6 +10,10 @@
   const stageIds = new Set(stages.map(stage => stage.id));
   const fieldsByKey = new Map(stages.flatMap(stage => stage.fields.map(field => [stage.id + ':' + field.id, field])));
   const checkIds = new Set(stages.flatMap(stage => stage.checks.map(check => stage.id + ':' + check.id)));
+  const reviewChecksByPrompt = new Map(Object.entries(byPrompt).map(([id, plan]) => [
+    id, (plan.review || []).map((label, index) => ({ id: `theo-de-${index + 1}`, label }))
+  ]));
+  const reviewStage = 'ra-soat';
   const evidenceById = new Map(evidence.map(item => [item.id, item]));
   const KEY = 'nlxh-600-workshop-v1';
   const CUSTOM = 'tu-chon';
@@ -39,11 +43,12 @@
     return id === CUSTOM || promptsById.has(id);
   }
 
-  function validDraft(draft) {
+  function validDraft(draft, promptId) {
     if (!object(draft) || !short(draft.text, 30000) || !stageIds.has(draft.stage) ||
         !object(draft.notes) || !object(draft.checked) || !Array.isArray(draft.evidence) || !Array.isArray(draft.versions)) return false;
+    const topicChecks = (reviewChecksByPrompt.get(promptId) || []).map(check => `${reviewStage}:${check.id}`);
     return Object.entries(draft.notes).every(([key, value]) => fieldsByKey.has(key) && short(value, 2500)) &&
-      Object.entries(draft.checked).every(([key, value]) => checkIds.has(key) && typeof value === 'boolean') &&
+      Object.entries(draft.checked).every(([key, value]) => (checkIds.has(key) || topicChecks.includes(key)) && typeof value === 'boolean') &&
       draft.evidence.every(id => evidenceById.has(id)) && new Set(draft.evidence).size === draft.evidence.length &&
       draft.versions.length <= 5 && draft.versions.every(entry => object(entry) && short(entry.text, 30000) &&
         short(entry.date, 40) && Number.isFinite(Date.parse(entry.date)));
@@ -51,7 +56,7 @@
 
   function validState(value) {
     return object(value) && isPrompt(value.active) && short(value.custom, 2500) && object(value.drafts) &&
-      Object.entries(value.drafts).every(([id, draft]) => isPrompt(id) && validDraft(draft));
+      Object.entries(value.drafts).every(([id, draft]) => isPrompt(id) && validDraft(draft, id));
   }
 
   function readState() {
@@ -136,31 +141,44 @@
   }
 
   function outlineForPrompt() {
-    const matched = Object.hasOwn(byPrompt, state.active) ? byPrompt[state.active] : null;
-    const rubric = matched || byPrompt[referencePrompt];
-    const sections = outline.map((section, index) => ({ ...section, moves: matched?.outline[index] || section.moves }));
+    const plan = byPrompt[state.active];
+    const rubric = plan?.criteria ? plan : byPrompt[referencePrompt];
+    const sections = outline.map((section, index) => ({ ...section, moves: plan?.outline[index] || section.moves }));
     return {
       sections,
+      planSource: sourceMap.get(promptsById.get(state.active)?.sourceId),
+      relatedSources: (plan?.relatedSourceIds || []).map(id => sourceMap.get(id)).filter(Boolean),
+      reviewChecks: reviewChecksByPrompt.get(state.active) || [],
       rubric,
       source: sourceMap.get(rubric.sourceId),
-      heading: matched ? 'Thang điểm của đề' : 'Thang điểm tham chiếu'
+      reference: rubric !== plan,
+      heading: rubric !== plan ? 'Thang điểm tham chiếu' : rubric.practice ? 'Biểu điểm trong tài liệu luyện' : 'Thang điểm của đề'
     };
   }
 
   function renderOutline() {
-    const { sections, rubric, source, heading } = outlineForPrompt();
+    const { sections, planSource, relatedSources, rubric, source, reference, heading } = outlineForPrompt();
     $('outline-content').innerHTML = `<dl class="outline-sections">${sections.map(section =>
       `<div><dt>${escape(section.title)}</dt><dd><ul>${section.moves.map(move => `<li>${escape(move)}</li>`).join('')}</ul></dd></div>`).join('')}</dl>
       <p class="source-meta">Có thể sắp xếp luận điểm theo cách khác nếu vẫn bám đề và lập luận thuyết phục.</p>
+      ${planSource && planSource !== source ? `<p class="source-meta">${sourceLink(planSource, 'Đối chiếu đề tại nguồn')}</p>` : ''}
+      ${relatedSources.length ? `<details class="guide-sources"><summary>Bài đọc để chọn dẫn chứng</summary><ul>${relatedSources.map(item => `<li>${sourceLink(item, item.title)}</li>`).join('')}</ul></details>` : ''}
       <h3>${heading} · 4,0 điểm</h3>
       <p class="source-meta">${escape(rubric.title)}</p>
+      ${reference ? '<p class="source-meta">Các mức điểm bên dưới thuộc đề của Bộ năm 2025. Khi rà bài, đối chiếu loại dẫn chứng và nội dung với đề đang luyện.</p>' : ''}
       <dl class="rubric-criteria">${rubric.criteria.map(item =>
         `<div><dt>${escape(item.label)}</dt><dd>${escape(item.points)} điểm</dd>${item.detail ? `<dd class="rubric-detail">${escape(item.detail)}</dd>` : ''}</div>`).join('')}</dl>
       <p class="source-meta">${escape(source?.note || '')} ${sourceLink(source, 'Mở hướng dẫn chấm')}</p>`;
   }
 
+  function checksForStage(stage) {
+    const topicChecks = stage.id === reviewStage ? reviewChecksByPrompt.get(state.active) || [] : [];
+    return [...stage.checks, ...topicChecks];
+  }
+
   function stageComplete(stage, draft) {
-    return stage.checks.length > 0 && stage.checks.every(check => draft.checked[`${stage.id}:${check.id}`]);
+    const checks = checksForStage(stage);
+    return checks.length > 0 && checks.every(check => draft.checked[`${stage.id}:${check.id}`]);
   }
 
   function renderStages() {
@@ -188,12 +206,13 @@
     }).join('')}</ul>` : ''}<a class="text-button" href="#dan-chung">Mở kho dẫn chứng</a></div>` : '';
     guide.innerHTML = `<p class="eyebrow">Bước ${index + 1}/${stages.length}</p><h2 id="guide-title">${escape(stage.title)}</h2>
       <p class="guide-goal">${escape(stage.goal)}</p>${focus}
+      ${stage.id === initialStage ? '<button class="text-button" type="button" data-action="open-outline">Mở dàn ý và thang điểm</button>' : ''}
       <ul class="tip-list">${stage.tips.map(tip => `<li>${escape(tip)}</li>`).join('')}</ul>
       ${stage.fields.map(field => {
         const key = `${stage.id}:${field.id}`;
         return `<label class="guide-field">${escape(field.label)}<textarea rows="2" maxlength="2500" data-note="${escape(key)}" placeholder="${escape(field.placeholder)}">${escape(draft.notes[key] || '')}</textarea></label>`;
       }).join('')}${saved}
-      <fieldset class="guide-checks"><legend>Tự rà bước này</legend>${stage.checks.map(check => {
+      <fieldset class="guide-checks"><legend>Tự rà bước này</legend>${checksForStage(stage).map(check => {
         const key = `${stage.id}:${check.id}`;
         return `<label><input type="checkbox" data-check="${escape(key)}" ${draft.checked[key] ? 'checked' : ''}><span>${escape(check.label)}</span></label>`;
       }).join('')}</fieldset>
@@ -228,7 +247,8 @@
   function renderLibrary() {
     $('library-prompts').innerHTML = prompts.map(prompt => {
       const source = sourceMap.get(prompt.sourceId);
-      const scoringSource = sourceMap.get(byPrompt[prompt.id]?.sourceId);
+      const plan = byPrompt[prompt.id];
+      const scoringSource = plan?.criteria ? sourceMap.get(plan.sourceId) : null;
       const links = scoringSource === source
         ? sourceLink(source, 'Xem đề và hướng dẫn chấm')
         : [sourceLink(source, 'Xem đề tại nguồn'), sourceLink(scoringSource, 'Xem hướng dẫn chấm')].filter(Boolean).join(' · ');
@@ -272,19 +292,25 @@
 
   function downloadPlan() {
     const draft = currentDraft();
-    const { sections, rubric, source, heading } = outlineForPrompt();
+    const { sections, planSource, relatedSources, reviewChecks, rubric, source, heading } = outlineForPrompt();
     const notesFor = keys => keys.filter(key => draft.notes[key]?.trim()).map(key =>
       `${fieldsByKey.get(key).label}\n${draft.notes[key].trim()}`);
     const plan = sections.map(section => {
       const moves = section.moves.map(move => `- ${move}`).join('\n');
       return [`${section.title}\n${moves}`, ...notesFor(section.notes)].join('\n\n');
     });
-    const review = notesFor([...fieldsByKey.keys()].filter(key => key.startsWith('ra-soat:')));
+    const review = [
+      ...notesFor([...fieldsByKey.keys()].filter(key => key.startsWith(reviewStage + ':'))),
+      ...reviewChecks.map(check => `[${draft.checked[`${reviewStage}:${check.id}`] ? 'x' : ' '}] ${check.label}`)
+    ];
     const criteria = rubric.criteria.map(item => `- ${item.label} (${item.points} điểm)${item.detail ? `. ${item.detail}` : ''}`);
     const sources = draft.evidence.map(id => evidenceById.get(id)).map(item => `${item.title}\n${item.fact}\n${item.organization} (${item.year}) · ${item.url}`);
     const prompt = promptsById.get(state.active)?.task || state.custom;
     const scoring = [`${heading} · 4,0 điểm`, rubric.title, ...criteria, source?.note, source?.url].filter(Boolean).join('\n');
+    const referenceLinks = [planSource, ...relatedSources].filter(item => item && item !== source)
+      .map(item => `${item.title}\n${item.url}`);
     download('dan-y-nghi-luan.txt', [prompt, ...plan, ...(review.length ? ['Rà soát', ...review] : []),
+      ...(referenceLinks.length ? ['Đề và bài đọc', ...referenceLinks] : []),
       ...(sources.length ? ['Dẫn chứng đã chọn', ...sources] : []), scoring].filter(Boolean).join('\n\n'));
   }
 
@@ -301,6 +327,11 @@
 
   const actions = {
     'jump-editor': () => { editor.focus(); },
+    'open-outline': () => {
+      const details = $('essay-outline');
+      details.open = true;
+      details.querySelector('summary').focus();
+    },
     stage: (id, button) => {
       if (!stageIds.has(id)) return;
       currentDraft().stage = id;
@@ -356,7 +387,12 @@
   });
   guide.addEventListener('change', event => {
     const key = event.target.dataset.check;
-    if (checkIds.has(key)) { currentDraft().checked[key] = event.target.checked; renderStages(); save(); }
+    const stage = stages.find(item => item.id === currentDraft().stage);
+    if (stage && checksForStage(stage).some(check => `${stage.id}:${check.id}` === key)) {
+      currentDraft().checked[key] = event.target.checked;
+      renderStages();
+      save();
+    }
   });
   $('evidence-search').addEventListener('input', renderEvidence);
   $('timer-toggle').addEventListener('click', () => {
