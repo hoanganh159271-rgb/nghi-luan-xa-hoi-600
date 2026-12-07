@@ -10,9 +10,9 @@ window.NLXH_REFERENCES = {
     {
       id: "thpt-2025-cham",
       title: "Hướng dẫn chấm Ngữ văn tốt nghiệp THPT 2025",
-      organization: "Bộ Giáo dục và Đào tạo, bản đăng lại của Báo Nghệ An",
-      url: "https://bna.1cdn.vn/2025/07/06/dap-an-chinh-thuc-mon-ngu-van-thi-tot-nghiep-thpt-nam-2025-cua-bo-gd-dt(1).pdf#page=2",
-      note: "Hướng dẫn chấm chính thức cho đề năm 2025. Đọc mục II, Câu 2 và các lưu ý chấm ở cuối PDF."
+      organization: "Bộ Giáo dục và Đào tạo",
+      url: "https://drive.google.com/file/d/1hTyBvljMK3o8_lCXB_b1c1qpnRCWS2_k/view",
+      note: "Hướng dẫn chấm chính thức cho đề theo Chương trình GDPT 2018. Đọc Câu 2 phần Viết ở trang 2–3 và các lưu ý chấm cuối tệp."
     },
     {
       id: "hsca-2025",
@@ -104,6 +104,27 @@ window.NLXH_REFERENCES = {
       organization: "What Works Clearinghouse, Institute of Education Sciences",
       url: "https://ies.ed.gov/ncee/WWC/PracticeGuide/22",
       note: "Hướng dẫn tiếng Anh về dạy viết bậc trung học. Khuyến nghị học qua bài mẫu, thực hành có mục tiêu và nhìn lại bản viết."
+    },
+    {
+      id: "nghe-an-2025-de",
+      title: "Đề khảo sát kết hợp thi thử lớp 12 Nghệ An (đợt 1, 2024–2025)",
+      organization: "Sở Giáo dục và Đào tạo Nghệ An, bản đăng lại trên Thư Viện Pháp Luật",
+      url: "https://cdn.thuvienphapluat.vn/uploads/nhadat/2025/TTHN/21032025/de-van-na-hd-cham.pdf#page=2",
+      note: "Câu 2 phần Viết ở trang 2 của tệp."
+    },
+    {
+      id: "nghe-an-2025-de-cham",
+      title: "Hướng dẫn chấm khảo sát kết hợp thi thử lớp 12 Nghệ An (đợt 1, 2024–2025)",
+      organization: "Sở Giáo dục và Đào tạo Nghệ An, bản đăng lại trên Thư Viện Pháp Luật",
+      url: "https://cdn.thuvienphapluat.vn/uploads/nhadat/2025/TTHN/21032025/de-van-na-hd-cham.pdf#page=4",
+      note: "Xem Câu 2 phần Viết ở trang 4–5 của tệp."
+    },
+    {
+      id: "ha-noi-2025-de-cham",
+      title: "Hướng dẫn chấm Ngữ văn khảo sát lớp 12 Hà Nội năm học 2024–2025",
+      organization: "Sở Giáo dục và Đào tạo Hà Nội, đăng trên cổng Trường THPT Nguyễn Quốc Trinh",
+      url: "https://thptnguyenquoctrinh.hanoi.edu.vn/thi-va-tuyen-sinh/de-thi-va-dap-an-ky-thi-khao-sat-chat-luong-khoi-11-12-nam-hoc-2024-2025-cua-so/ctmb/21706/24134",
+      note: "Mở tệp đính kèm số 1, 02-hdcv-ngu-van-12-ky-kscl.pdf. Đề và cách chấm Câu 2 phần Viết nằm ở trang 3–4."
     }
   ],
   prompts: [
@@ -111,7 +132,7 @@ window.NLXH_REFERENCES = {
       id: "que-huong-to-quoc",
       title: "Vùng trời quê hương và bầu trời Tổ quốc",
       sourceId: "thpt-2025-de",
-      task: "Viết khoảng 600 chữ bàn về mối quan hệ giữa tình yêu quê hương và ý thức gắn bó với Tổ quốc. Dùng một chi tiết trong Những vùng trời khác nhau của Nguyễn Minh Châu và liên hệ với bối cảnh đất nước đang đổi thay.",
+      task: "Dựa vào kết quả đọc hiểu Những vùng trời khác nhau của Nguyễn Minh Châu và hiểu biết về bối cảnh đất nước đang đổi thay, viết bài nghị luận khoảng 600 chữ bàn về chủ đề mọi vùng trời quê hương đều thuộc bầu trời chung của Tổ quốc.",
       skills: ["Nối ngữ liệu với vấn đề xã hội", "Chọn chi tiết và phân tích ý nghĩa", "Liên hệ bối cảnh có căn cứ"]
     },
     {
@@ -155,6 +176,20 @@ window.NLXH_REFERENCES = {
       sourceId: "lgh-lac-quan",
       task: "Từ ngữ liệu Bài ca Trường Sơn và thực tiễn đời sống, viết khoảng 600 chữ bàn về tinh thần lạc quan của tuổi trẻ. Giải thích tinh thần đó có thể chuyển thành hành động như thế nào trước khó khăn.",
       skills: ["Kết nối ngữ liệu với đời sống", "Trả lời ý kiến trái chiều", "Chỉ rõ hành động và kết quả"]
+    },
+    {
+      id: "thay-co-tu-te",
+      title: "Sống đàng hoàng, tử tế",
+      sourceId: "nghe-an-2025-de",
+      task: "Từ trải nghiệm của bản thân, viết bài nghị luận khoảng 600 chữ bàn về việc thầy cô giúp ta học cách sống đàng hoàng và tử tế.",
+      skills: ["Giải thích từ khóa trong ngữ cảnh", "Phân tích trải nghiệm để làm rõ luận điểm", "Mở rộng vai trò và trách nhiệm của người dạy"]
+    },
+    {
+      id: "lang-nghe-cam-xuc",
+      title: "Lắng nghe để hiểu cảm xúc của mình",
+      sourceId: "ha-noi-2025-de-cham",
+      task: "Từ gợi dẫn về hành trình Riley học cách chấp nhận cảm xúc trong phim Inside Out và hiểu biết của bản thân, viết bài nghị luận khoảng 600 chữ bàn về việc lắng nghe để thấu hiểu cảm xúc của chính mình.",
+      skills: ["Giải thích thông điệp từ gợi dẫn", "Phân tích ý nghĩa và cách thực hiện", "Xem xét giới hạn của việc làm theo cảm xúc"]
     }
   ],
   readings: [

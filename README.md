@@ -5,10 +5,11 @@ Web luyện viết tiếng Việt cho học sinh THPT. **600 chữ** là mốc c
 ## Cách học trên web
 
 1. Chọn đề có đường dẫn gốc, hoặc nhập đề riêng.
-2. Đi qua năm bước **Đọc đề**, **Lập luận**, **Dẫn chứng**, **Phản biện** và **Rà soát**. Ghi ý vào câu hỏi gợi mở và đánh dấu các tiêu chí đã tự kiểm tra.
-3. Trong **Kho dẫn chứng**, lọc theo chủ đề và đọc cả dữ kiện, cách vận dụng, giới hạn. Lưu dẫn chứng vào đề đang luyện hoặc tải dàn ý kèm nguồn.
-4. Viết trong trình soạn thảo. Lưu phiên bản trước khi sửa để đối chiếu. Bản nháp, dàn ý, dấu tích và dẫn chứng tự lưu theo từng đề trong trình duyệt.
-5. Dùng **Thư viện nguồn** để mở đề, bài tham khảo và hướng dẫn viết tại nơi đăng. Mỗi bài đọc có câu hỏi để phân tích lập luận và vận dụng.
+2. Mở **Dàn ý và thang điểm** để xem mạch mở bài, thân bài và kết bài. Các đề của Bộ GDĐT, Sở GDĐT Nghệ An và Sở GDĐT Hà Nội có hướng dẫn chấm riêng. Các đề khác dùng khung luyện chung và có ghi rõ thang điểm tham chiếu.
+3. Đi qua năm bước **Đọc đề**, **Lập luận**, **Dẫn chứng**, **Phản biện** và **Rà soát**. Ghi ý vào câu hỏi gợi mở và đánh dấu các tiêu chí đã tự kiểm tra. Tệp dàn ý chứa các mục mở, thân, kết, ghi chú của em và nguồn hướng dẫn chấm.
+4. Trong **Kho dẫn chứng**, lọc theo chủ đề và đọc cả dữ kiện, cách vận dụng, giới hạn. Lưu dẫn chứng vào đề đang luyện hoặc tải dàn ý kèm nguồn.
+5. Viết trong trình soạn thảo. Lưu phiên bản trước khi sửa để đối chiếu. Bản nháp, dàn ý, dấu tích và dẫn chứng tự lưu theo từng đề trong trình duyệt.
+6. Dùng **Thư viện nguồn** để mở đề, bài tham khảo và hướng dẫn viết tại nơi đăng. Mỗi bài đọc có câu hỏi để phân tích lập luận và vận dụng.
 
 ## Nguồn và phạm vi
 

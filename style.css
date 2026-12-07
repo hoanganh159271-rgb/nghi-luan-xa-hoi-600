@@ -85,6 +85,17 @@ p + p { margin-top: 10px; }
 .prompt-controls label { white-space: nowrap; }
 .prompt-controls select { width: 100%; min-width: 0; }
 .prompt-box p { font-family: var(--serif); font-size: 1.01rem; }
+.essay-outline { margin-bottom: 17px; padding: 10px 14px; border: 1px solid #b7cabd; border-radius: 7px; }
+.essay-outline summary { color: var(--green); cursor: pointer; font-weight: 700; }
+#outline-content { margin-top: 12px; }
+.outline-sections, .rubric-criteria { margin: 10px 0; padding: 0; }
+.outline-sections dt, .rubric-criteria dt { font-weight: 700; color: var(--green); }
+.outline-sections dd, .rubric-criteria dd { margin: 0; }
+.outline-sections > div + div { margin-top: 10px; }
+.outline-sections ul { margin: 2px 0 0; padding-left: 1.2rem; }
+.rubric-criteria > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.rubric-criteria dd:not(.rubric-detail) { white-space: nowrap; }
+.rubric-criteria .rubric-detail { grid-column: 1 / -1; color: var(--muted); font-size: .88rem; }
 #custom-prompt-wrap { margin-bottom: 9px; }
 .source-meta { margin-top: 7px; font-size: .88rem; color: var(--muted); overflow-wrap: anywhere; }
 label { font-size: .91rem; font-weight: 600; }

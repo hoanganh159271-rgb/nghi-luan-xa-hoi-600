@@ -68,37 +68,41 @@ window.NLXH_SKILLS = {
     {
       id: 'doc-de',
       title: 'Đọc đề',
-      goal: 'Biến yêu cầu của đề thành một câu hỏi rõ ràng và trả lời bằng lập trường của mình.',
-      sourceIds: ['hcmue-2025-format', 'harvard-prompt'],
+      goal: 'Chốt vấn đề nghị luận, lập trường và câu mở bài bám đề.',
+      sourceIds: ['thpt-2025-cham', 'hcmue-2025-format', 'harvard-prompt'],
       tips: [
-        'Xác định đề yêu cầu em giải thích, đánh giá hay đề xuất hành động. Khoanh đối tượng và phạm vi trong đề.',
-        'Viết lại đề thành một câu hỏi. Trả lời trong một câu có lập trường và lý do chính, để mỗi đoạn sau đều góp phần bảo vệ câu trả lời.',
-        'Khi luyện viết sâu, em có thể viết dài hơn để làm rõ một ý. Khi thi thử, giữ gần dung lượng của đề và tự theo dõi thời gian.'
+        'Gạch dưới vấn đề cần bàn, thao tác chính, đối tượng và góc nhìn được yêu cầu. Nếu đề dẫn từ phần Đọc hiểu, ghi lại chi tiết giúp xác định vấn đề.',
+        'Chốt một câu trả lời trực tiếp cho đề. Mở bài giới thiệu đúng vấn đề và có thể nêu ngay quan điểm để các đoạn thân bài cùng bảo vệ.',
+        'Xem yêu cầu dung lượng và nguồn bằng chứng trước khi lập dàn ý. Đề tốt nghiệp 2025 yêu cầu vận dụng cả văn bản Đọc hiểu và thực tế đời sống.'
       ],
       fields: [
         { id: 'yeu-cau', label: 'Đề đang hỏi điều gì?', placeholder: 'Viết lại bằng một câu hỏi, giữ đúng đối tượng và phạm vi.' },
-        { id: 'lap-truong', label: 'Lập trường của em', placeholder: 'Trả lời trực tiếp câu hỏi trên và nêu lý do quan trọng nhất.' }
+        { id: 'lap-truong', label: 'Lập trường của em', placeholder: 'Trả lời trực tiếp câu hỏi trên và nêu lý do quan trọng nhất.' },
+        { id: 'mo-bai', label: 'Mở bài dự kiến', placeholder: 'Viết câu dẫn vào vấn đề và câu nêu vấn đề nghị luận bằng lời của em.' }
       ],
       checks: [
         { id: 'dung-thao-tac', label: 'Lập trường trả lời đúng thao tác và đúng đối tượng đề yêu cầu.' },
-        { id: 'co-lap-truong', label: 'Người đọc có thể chỉ ra em đang bảo vệ điều gì trong một câu.' }
+        { id: 'co-lap-truong', label: 'Người đọc có thể chỉ ra em đang bảo vệ điều gì trong một câu.' },
+        { id: 'mo-bai-trung-tam', label: 'Mở bài giới thiệu đúng vấn đề và dẫn được vào trọng tâm.' }
       ]
     },
     {
       id: 'lap-luan',
       title: 'Lập luận',
-      goal: 'Tổ chức các luận điểm theo một mạch để người đọc hiểu vì sao lập trường của em đứng vững.',
-      sourceIds: ['harvard-paragraph', 'purdue-toulmin'],
+      goal: 'Giải thích vấn đề, rồi dùng lí lẽ và dẫn chứng để bảo vệ các luận điểm chính.',
+      sourceIds: ['thpt-2025-cham', 'nghe-an-2025-de-cham', 'harvard-paragraph', 'purdue-toulmin'],
       tips: [
-        'Cho mỗi đoạn một nhiệm vụ. Em có thể đi từ lý do, đến hệ quả, rồi điều kiện thực hiện nếu trật tự đó trả lời đúng đề.',
-        'Thử giải thích một bước trung gian giữa nguyên nhân và kết quả. Chẳng hạn, ai thay đổi điều gì, qua cơ chế nào, và tác động đến ai?',
-        'Với đề đề xuất giải pháp, nêu rõ người thực hiện, hành động cụ thể và điều kiện để hành động có hiệu quả.'
+        'Giải nghĩa từ khóa trong ngữ cảnh rồi nối chúng thành vấn đề cần bàn. Với đề hỏi về mối quan hệ, làm rõ từng vế và cách chúng tác động lẫn nhau.',
+        'Chọn các luận điểm theo câu lệnh. Đề hỏi vì sao cần đào sâu lí do và cơ chế tác động. Đề hỏi ý nghĩa cần chỉ rõ ai được lợi và lợi ích đến từ đâu.',
+        'Với đề yêu cầu giải pháp, gắn từng giải pháp với một nguyên nhân. Nêu người thực hiện, hành động, điều kiện và kết quả có thể quan sát.'
       ],
       fields: [
+        { id: 'giai-nghia', label: 'Giải thích vấn đề', placeholder: 'Giải nghĩa từ khóa và viết một câu cho thấy chúng liên hệ với nhau thế nào trong đề.' },
         { id: 'luan-diem', label: 'Các luận điểm theo thứ tự', placeholder: 'Mỗi dòng là một nhận định cần bảo vệ. Đặt ý nền tảng trước ý phụ thuộc vào nó.' },
-        { id: 'mach-ly-le', label: 'Giải thích một luận điểm khó', placeholder: 'Chọn một luận điểm. Điền phần còn thiếu trong chuỗi: nguyên nhân → cơ chế tác động → hệ quả.' }
+        { id: 'mach-ly-le', label: 'Đào sâu một luận điểm', placeholder: 'Chọn một luận điểm rồi giải thích vì sao đúng, điều gì trung gian tạo ra tác động và hệ quả với ai.' }
       ],
       checks: [
+        { id: 'giai-thich-dung-van-de', label: 'Phần giải thích giúp người đọc hiểu vấn đề và mối liên hệ giữa các từ khóa.' },
         { id: 'khac-vai-tro', label: 'Mỗi luận điểm làm một việc riêng và góp phần trả lời đề.' },
         { id: 'co-ly-le', label: 'Em đã giải thích vì sao một nhận định có cơ sở.' }
       ]
@@ -106,12 +110,12 @@ window.NLXH_SKILLS = {
     {
       id: 'dan-chung',
       title: 'Dẫn chứng',
-      goal: 'Dùng dữ kiện kiểm chứng được và phân tích phần thực sự có giá trị cho luận điểm.',
-      sourceIds: ['purdue-evaluate', 'harvard-paragraph', 'purdue-toulmin'],
+      goal: 'Đặt dẫn chứng đúng chỗ và phân tích chi tiết giúp luận điểm thuyết phục.',
+      sourceIds: ['thpt-2025-cham', 'purdue-evaluate', 'harvard-paragraph', 'purdue-toulmin'],
       tips: [
-        'Ưu tiên bài đăng gốc, dữ liệu chính thức hoặc nghiên cứu có thể mở để đối chiếu. Ghi người công bố và thời điểm nếu chúng ảnh hưởng đến kết luận.',
-        'Chọn chi tiết quyết định, rồi giải thích nó giúp chứng minh điều gì. Một trường hợp đơn lẻ thường chỉ minh họa cho một khả năng.',
-        'Với số liệu, giữ đơn vị, năm và nhóm được đo. Khi hai hiện tượng đi cùng nhau, cần thêm căn cứ để kết luận hiện tượng này gây ra hiện tượng kia.'
+        'Khi đề yêu cầu dùng ngữ liệu, chọn một chi tiết thực sự giúp trả lời đề. Dùng dẫn chứng đời sống để làm rõ vấn đề xã hội ở phạm vi phù hợp.',
+        'Sau mỗi dẫn chứng, chỉ ra chi tiết quan trọng và giải thích nó làm sáng tỏ nhận định nào. Một trường hợp đơn lẻ thường minh họa cho một khả năng.',
+        'Ưu tiên nguồn có thể đối chiếu. Khi dùng số liệu, ghi rõ năm, đơn vị và nhóm được đo để kết luận đúng phạm vi.'
       ],
       fields: [
         { id: 'bang-chung', label: 'Dữ kiện và nguồn', placeholder: 'Ai công bố, công bố khi nào, dữ kiện cụ thể là gì? Có thể ghi URL để đối chiếu.' },
@@ -119,6 +123,7 @@ window.NLXH_SKILLS = {
         { id: 'gioi-han', label: 'Phạm vi kết luận', placeholder: 'Từ dữ kiện này, em có thể nói về nhóm, thời điểm hay hoàn cảnh nào?' }
       ],
       checks: [
+        { id: 'dung-nguon-de-yeu-cau', label: 'Em đã sử dụng những loại bằng chứng mà đề yêu cầu.' },
         { id: 'mo-duoc-nguon', label: 'Em có thể mở nguồn và tìm lại dữ kiện đã dùng.' },
         { id: 'co-phan-tich', label: 'Sau dẫn chứng có suy luận và phạm vi kết luận rõ ràng.' }
       ]
@@ -126,31 +131,33 @@ window.NLXH_SKILLS = {
     {
       id: 'phan-bien',
       title: 'Phản biện',
-      goal: 'Thử đặt lập trường trước một phản đối hợp lý và điều chỉnh cho thuyết phục hơn.',
-      sourceIds: ['harvard-counter', 'purdue-toulmin'],
+      goal: 'Mở rộng vấn đề có căn cứ, rút ra bài học và khép lại bài viết.',
+      sourceIds: ['thpt-2025-cham', 'nghe-an-2025-de-cham', 'harvard-counter', 'purdue-toulmin'],
       tips: [
-        'Chọn một phản đối người đọc thực sự có thể nêu, chẳng hạn một chi phí bị xem nhẹ hoặc một hoàn cảnh mà giải pháp khó áp dụng.',
-        'Diễn đạt ý kiến kia sao cho người giữ ý kiến đó có thể đồng ý với cách em trình bày. Sau đó chỉ rõ phần em thừa nhận và phần em trả lời.',
-        'Nếu phản đối vẫn đúng trong một trường hợp, thêm điều kiện hoặc thu hẹp kết luận của em.'
+        'Chọn cách mở rộng phù hợp với đề. Em có thể xét một bối cảnh mới, chỉ ra giới hạn của lập trường hoặc đối thoại với một ý kiến có lí.',
+        'Khi phản biện, chỉ ra phần có lí của ý kiến khác, trả lời bằng lí lẽ rồi bổ sung điều kiện áp dụng nếu cần.',
+        'Rút ra một bài học về nhận thức hoặc hành động phù hợp với đối tượng của đề. Kết bài khẳng định lại vấn đề bằng kết luận đã được lập luận làm rõ.'
       ],
       fields: [
-        { id: 'phan-doi', label: 'Ý kiến khác đáng cân nhắc', placeholder: 'Một người hiểu vấn đề có thể chất vấn điểm nào và vì sao?' },
-        { id: 'tra-loi', label: 'Phản hồi hoặc điều chỉnh', placeholder: 'Thừa nhận điều có lý, trả lời bằng lý lẽ, rồi viết lại điều kiện của lập trường nếu cần.' }
+        { id: 'phan-doi', label: 'Góc nhìn khác hoặc giới hạn', placeholder: 'Trong hoàn cảnh nào lập trường cần điều chỉnh? Người hiểu vấn đề có thể chất vấn điều gì?' },
+        { id: 'tra-loi', label: 'Mở rộng và phản hồi', placeholder: 'Làm rõ bối cảnh, lí lẽ của em và điều kiện bổ sung sau khi cân nhắc góc nhìn khác.' },
+        { id: 'ket-bai', label: 'Kết bài và bài học', placeholder: 'Khẳng định lại vấn đề và nêu một thay đổi nhận thức hoặc hành động cụ thể nếu phù hợp.' }
       ],
       checks: [
-        { id: 'phan-doi-that', label: 'Ý kiến khác đặt ra một khó khăn cụ thể cho chính lập luận của em.' },
-        { id: 'co-dieu-kien', label: 'Phản hồi giải quyết khó khăn đó hoặc làm rõ điều kiện áp dụng.' }
+        { id: 'phan-doi-that', label: 'Phần mở rộng làm rõ một góc nhìn, bối cảnh hoặc giới hạn thực sự liên quan.' },
+        { id: 'co-dieu-kien', label: 'Em đã giải thích vì sao phần mở rộng làm lập luận thuyết phục hơn.' },
+        { id: 'ket-bai-co-bai-hoc', label: 'Kết bài chốt quan điểm và bài học cụ thể phù hợp với đề.' }
       ]
     },
     {
       id: 'ra-soat',
       title: 'Rà soát',
       goal: 'Sửa nội dung trước, rồi kiểm tra diễn đạt và khả năng đáp ứng đúng đề.',
-      sourceIds: ['harvard-reverse', 'ies-secondary', 'moet-2025-scoring'],
+      sourceIds: ['thpt-2025-cham', 'nghe-an-2025-de-cham', 'harvard-reverse', 'ies-secondary', 'moet-2025-scoring'],
       tips: [
-        'Đọc lại bản nháp và ghi cạnh mỗi đoạn một dòng tóm tắt chức năng của đoạn đó. Dùng danh sách để tìm ý lặp và chỗ đứt mạch.',
-        'Đối chiếu mở bài, lập luận và kết bài với câu hỏi ban đầu. Ưu tiên sửa đoạn còn thiếu lý lẽ hoặc phân tích dẫn chứng.',
-        'Đọc thành tiếng một lượt để rà câu dài, từ mơ hồ, lỗi chính tả và dấu câu. Khi luyện đề thật, đối chiếu với hướng dẫn chấm đi kèm đề.'
+        'Ghi một dòng về nhiệm vụ của mỗi đoạn. Đối chiếu lần lượt vấn đề, bố cục, giải thích, luận điểm và bằng chứng, mở rộng và kết bài.',
+        'Chọn một nhận xét riêng có giá trị cho bài. Chỉ ra lí lẽ hoặc chi tiết giúp người đọc thấy nhận xét đó thuyết phục.',
+        'Rà chính tả, câu, chuyển ý và dung lượng theo đề. Khi luyện đề thật, mở đúng biểu điểm của đề đó để xem phần nào cần sửa trước.'
       ],
       fields: [
         { id: 'dan-y-nguoc', label: 'Dàn ý rút ra từ bản nháp', placeholder: 'Mỗi dòng ghi đoạn đang làm gì cho lập trường. Đánh dấu đoạn có vai trò trùng hoặc chưa rõ.' },
@@ -159,6 +166,7 @@ window.NLXH_SKILLS = {
       checks: [
         { id: 'mach-bai', label: 'Các đoạn nối được với lập trường, và kết bài trả lời câu hỏi của đề.' },
         { id: 'soat-nguon', label: 'Tên, số liệu và trích dẫn đã được đối chiếu lại với nguồn.' },
+        { id: 'goc-nhin-rieng', label: 'Em có một cách nhìn, liên hệ hoặc cách diễn đạt riêng làm sáng rõ vấn đề.' },
         { id: 'soat-cau', label: 'Em đã rà từ ngữ, câu, chính tả và dung lượng theo mục đích buổi luyện.' }
       ]
     }

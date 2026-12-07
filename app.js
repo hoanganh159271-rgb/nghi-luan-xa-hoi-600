@@ -3,11 +3,12 @@
 
   const { sources: readingSources = [], prompts = [], readings = [] } = window.NLXH_REFERENCES || {};
   const { sources: skillSources = [], stages = [] } = window.NLXH_SKILLS || {};
+  const { outline, byPrompt, referencePrompt } = window.NLXH_RUBRICS;
   const evidence = window.NLXH_EVIDENCE || [];
   const sourceMap = new Map([...readingSources, ...skillSources].map(source => [source.id, source]));
   const promptsById = new Map(prompts.map(prompt => [prompt.id, prompt]));
   const stageIds = new Set(stages.map(stage => stage.id));
-  const fieldIds = new Set(stages.flatMap(stage => stage.fields.map(field => stage.id + ':' + field.id)));
+  const fieldsByKey = new Map(stages.flatMap(stage => stage.fields.map(field => [stage.id + ':' + field.id, field])));
   const checkIds = new Set(stages.flatMap(stage => stage.checks.map(check => stage.id + ':' + check.id)));
   const evidenceById = new Map(evidence.map(item => [item.id, item]));
   const KEY = 'nlxh-600-workshop-v1';
@@ -41,7 +42,7 @@
   function validDraft(draft) {
     if (!object(draft) || !short(draft.text, 30000) || !stageIds.has(draft.stage) ||
         !object(draft.notes) || !object(draft.checked) || !Array.isArray(draft.evidence) || !Array.isArray(draft.versions)) return false;
-    return Object.entries(draft.notes).every(([key, value]) => fieldIds.has(key) && short(value, 2500)) &&
+    return Object.entries(draft.notes).every(([key, value]) => fieldsByKey.has(key) && short(value, 2500)) &&
       Object.entries(draft.checked).every(([key, value]) => checkIds.has(key) && typeof value === 'boolean') &&
       draft.evidence.every(id => evidenceById.has(id)) && new Set(draft.evidence).size === draft.evidence.length &&
       draft.versions.length <= 5 && draft.versions.every(entry => object(entry) && short(entry.text, 30000) &&
@@ -111,6 +112,7 @@
     state.active = id;
     editor.value = currentDraft().text;
     renderPrompt();
+    renderOutline();
     renderGuide();
     updateWordCount();
     save();
@@ -131,6 +133,30 @@
       $('prompt-source').textContent = 'Đề bạn tự nhập';
     }
     $('hero-topic').textContent = prompt?.title || 'Đề của bạn';
+  }
+
+  function outlineForPrompt() {
+    const matched = Object.hasOwn(byPrompt, state.active) ? byPrompt[state.active] : null;
+    const rubric = matched || byPrompt[referencePrompt];
+    const sections = outline.map((section, index) => ({ ...section, moves: matched?.outline[index] || section.moves }));
+    return {
+      sections,
+      rubric,
+      source: sourceMap.get(rubric.sourceId),
+      heading: matched ? 'Thang điểm của đề' : 'Thang điểm tham chiếu'
+    };
+  }
+
+  function renderOutline() {
+    const { sections, rubric, source, heading } = outlineForPrompt();
+    $('outline-content').innerHTML = `<dl class="outline-sections">${sections.map(section =>
+      `<div><dt>${escape(section.title)}</dt><dd><ul>${section.moves.map(move => `<li>${escape(move)}</li>`).join('')}</ul></dd></div>`).join('')}</dl>
+      <p class="source-meta">Có thể sắp xếp luận điểm theo cách khác nếu vẫn bám đề và lập luận thuyết phục.</p>
+      <h3>${heading} · 4,0 điểm</h3>
+      <p class="source-meta">${escape(rubric.title)}</p>
+      <dl class="rubric-criteria">${rubric.criteria.map(item =>
+        `<div><dt>${escape(item.label)}</dt><dd>${escape(item.points)} điểm</dd>${item.detail ? `<dd class="rubric-detail">${escape(item.detail)}</dd>` : ''}</div>`).join('')}</dl>
+      <p class="source-meta">${escape(source?.note || '')} ${sourceLink(source, 'Mở hướng dẫn chấm')}</p>`;
   }
 
   function stageComplete(stage, draft) {
@@ -202,7 +228,11 @@
   function renderLibrary() {
     $('library-prompts').innerHTML = prompts.map(prompt => {
       const source = sourceMap.get(prompt.sourceId);
-      return `<article class="surface archive-card"><p class="topic">${escape(source?.organization || '')}</p><h3>${escape(prompt.title)}</h3><p>${escape(prompt.task)}</p><p class="source-meta">${sourceLink(source, 'Xem đề tại nguồn')}</p><div class="inline-actions"><button class="button button-primary" data-action="use-prompt" data-id="${escape(prompt.id)}" type="button">Luyện đề này</button></div></article>`;
+      const scoringSource = sourceMap.get(byPrompt[prompt.id]?.sourceId);
+      const links = scoringSource === source
+        ? sourceLink(source, 'Xem đề và hướng dẫn chấm')
+        : [sourceLink(source, 'Xem đề tại nguồn'), sourceLink(scoringSource, 'Xem hướng dẫn chấm')].filter(Boolean).join(' · ');
+      return `<article class="surface archive-card"><p class="topic">${escape(source?.organization || '')}</p><h3>${escape(prompt.title)}</h3><p>${escape(prompt.task)}</p><p class="source-meta">${links}</p><div class="inline-actions"><button class="button button-primary" data-action="use-prompt" data-id="${escape(prompt.id)}" type="button">Luyện đề này</button></div></article>`;
     }).join('');
     $('library-readings').innerHTML = readings.map(reading => {
       const source = sourceMap.get(reading.sourceId);
@@ -242,14 +272,20 @@
 
   function downloadPlan() {
     const draft = currentDraft();
-    const sections = stages.map(stage => {
-      const notes = stage.fields.map(field => [field.label, draft.notes[`${stage.id}:${field.id}`]]).filter(([, text]) => text?.trim());
-      return notes.length ? [stage.title, ...notes.map(([label, text]) => `${label}\n${text}`)].join('\n\n') : '';
-    }).filter(Boolean);
+    const { sections, rubric, source, heading } = outlineForPrompt();
+    const notesFor = keys => keys.filter(key => draft.notes[key]?.trim()).map(key =>
+      `${fieldsByKey.get(key).label}\n${draft.notes[key].trim()}`);
+    const plan = sections.map(section => {
+      const moves = section.moves.map(move => `- ${move}`).join('\n');
+      return [`${section.title}\n${moves}`, ...notesFor(section.notes)].join('\n\n');
+    });
+    const review = notesFor([...fieldsByKey.keys()].filter(key => key.startsWith('ra-soat:')));
+    const criteria = rubric.criteria.map(item => `- ${item.label} (${item.points} điểm)${item.detail ? `. ${item.detail}` : ''}`);
     const sources = draft.evidence.map(id => evidenceById.get(id)).map(item => `${item.title}\n${item.fact}\n${item.organization} (${item.year}) · ${item.url}`);
-    if (!sections.length && !sources.length) { showNotice('Hãy lập dàn ý hoặc lưu dẫn chứng trước khi tải.'); return; }
     const prompt = promptsById.get(state.active)?.task || state.custom;
-    download('dan-y-nghi-luan.txt', [prompt, ...sections, ...sources].filter(Boolean).join('\n\n'));
+    const scoring = [`${heading} · 4,0 điểm`, rubric.title, ...criteria, source?.note, source?.url].filter(Boolean).join('\n');
+    download('dan-y-nghi-luan.txt', [prompt, ...plan, ...(review.length ? ['Rà soát', ...review] : []),
+      ...(sources.length ? ['Dẫn chứng đã chọn', ...sources] : []), scoring].filter(Boolean).join('\n\n'));
   }
 
   function updateTimer() {
@@ -316,7 +352,7 @@
   editor.addEventListener('input', () => { currentDraft().text = editor.value; updateWordCount(); save(); });
   guide.addEventListener('input', event => {
     const key = event.target.dataset.note;
-    if (fieldIds.has(key)) { currentDraft().notes[key] = event.target.value; save(); }
+    if (fieldsByKey.has(key)) { currentDraft().notes[key] = event.target.value; save(); }
   });
   guide.addEventListener('change', event => {
     const key = event.target.dataset.check;
