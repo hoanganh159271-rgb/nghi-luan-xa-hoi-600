@@ -130,5 +130,50 @@ window.NLXH_EVIDENCE = [
     fact: "Theo Better Work Việt Nam, trong các nhà máy may được đánh giá, tỷ lệ chưa đáp ứng yêu cầu có bộ phận an toàn và sức khỏe nghề nghiệp hoạt động giảm từ 52% năm 2011 xuống 32% năm 2019.",
     use: "Khi bàn về trách nhiệm của doanh nghiệp, dùng cả hai mốc để lập luận rằng tiến bộ có thể đo được, đồng thời vẫn có lý do để tiếp tục giám sát và cải thiện.",
     limit: "Kết quả phản ánh nhóm nhà máy được chương trình đánh giá. So sánh hai mốc cho thấy xu hướng trong dữ liệu và cần thêm bằng chứng để quy toàn bộ thay đổi cho một nguyên nhân."
+  },
+  {
+    id: "giao-vien-lang-nghe-2026",
+    title: "Thầy cô luyện cách lắng nghe học sinh",
+    topic: "Cộng đồng",
+    organization: "UNICEF Việt Nam",
+    year: 2026,
+    url: "https://www.unicef.org/vietnam/vi/nhung-cau-chuyen/tu-hoc-tap-den-lang-nghe",
+    fact: "UNICEF Việt Nam và Bộ Giáo dục và Đào tạo phối hợp tập huấn cho 75 giáo viên và cán bộ quản lý nhà trường về hỗ trợ tâm lý – xã hội. Học viên dùng thang biểu thị mức độ cảm xúc để thực hành cách giúp học sinh nhận ra và diễn đạt điều mình đang cảm thấy.",
+    use: "Phân tích vì sao một câu hỏi có hình ảnh cụ thể có thể giúp học sinh bắt đầu nói về cảm xúc. Chi tiết này cũng cho thấy thầy cô rèn kỹ năng để chăm sóc học sinh bên cạnh việc dạy kiến thức.",
+    limit: "Bài viết mô tả hoạt động tập huấn và dự định áp dụng tại trường. Kết quả đối với học sinh cần được theo dõi trong quá trình triển khai."
+  },
+  {
+    id: "cdguard-can-tho-2026",
+    title: "Học sinh Cần Thơ làm công cụ hỗ trợ người trồng sầu riêng",
+    topic: "Công nghệ số",
+    organization: "Hệ thống Phổ thông FPT Schools",
+    year: 2026,
+    url: "https://fschool.fpt.edu.vn/hoc-sinh-noi-tru-fpt-mang-giai-phap-cong-nghe-bao-ve-nong-san-thang-lon-tai-dau-truong-stem-quoc-gia/",
+    fact: "Đội CDTD của Trường THPT FPT Cần Thơ giành giải Nhất bảng THPT tại Samsung Solve for Tomorrow 2026. Dự án CDGuard kết hợp AI và cảm biến kết nối để cảnh báo sớm nguy cơ từ cadimi trong đất trồng sầu riêng và hỗ trợ người trồng cân nhắc cách cải tạo đất.",
+    use: "Khi bàn về sáng tạo hoặc tương lai với AI, hãy làm rõ vì sao nhóm bắt đầu từ một khó khăn của địa phương. Phân tích phần việc công cụ có thể hỗ trợ và phần quyết định cần người có chuyên môn kiểm tra.",
+    limit: "Giải thưởng ghi nhận dự án tại cuộc thi. Muốn kết luận về độ chính xác hay hiệu quả với đất ở nhiều vườn cần dữ liệu thử nghiệm thực địa."
+  },
+  {
+    id: "sach-so-tiep-can-2025",
+    title: "Thử nghiệm sách số dễ tiếp cận tại Hà Nội và Đà Nẵng",
+    topic: "Bình đẳng cơ hội",
+    organization: "UNDP Việt Nam",
+    year: 2025,
+    url: "https://www.undp.org/vietnam/blog/childrens-day-lets-open-books-and-doors-all-children",
+    fact: "Từ tháng 1 đến tháng 5/2025, 36 học sinh lớp 7 và lớp 9 tại hai trường ở Hà Nội và Đà Nẵng thử dùng sách giáo khoa dạng EPUB trên máy tính hoặc điện thoại. Sách cho phép nghe nội dung, phóng lớn chữ hoặc hiển thị chữ với độ tương phản cao.",
+    use: "Dùng một tính năng để phân tích thế nào là tạo cơ hội học tập. Ví dụ, nghe nội dung giúp học sinh gặp khó khăn khi đọc bản in tiếp cận bài học theo cách thuận tiện hơn.",
+    limit: "Đây là thử nghiệm ở hai trường. Quy mô tiếp cận và ảnh hưởng tới kết quả học tập cần được đánh giá với dữ liệu khác."
   }
 ];
+
+window.NLXH_EVIDENCE_BY_PROMPT = {
+  'que-huong-to-quoc': ['dong-ho-2025', 'hanh-trinh-do-2024', 'phuc-hoi-rung-ngap-man'],
+  'khang-dinh-ban-than': ['cdguard-can-tho-2026', 'upshift-soc-trang', 'malala-nobel-2014'],
+  'vung-an-toan': ['upshift-soc-trang', 'cdguard-can-tho-2026', 'phuc-hoi-rung-ngap-man'],
+  'ap-luc-nguoi-tre': ['giao-vien-lang-nghe-2026', 'upshift-soc-trang'],
+  'tuong-lai-toi-va-ai': ['cdguard-can-tho-2026', 'unesco-ket-noi-truong-hoc'],
+  'tuoi-tre-sang-tao': ['cdguard-can-tho-2026', 'sach-so-tiep-can-2025', 'upshift-soc-trang'],
+  'lac-quan-tuoi-tre': ['yagi-do-dung-hoc-tap', 'phuc-hoi-rung-ngap-man'],
+  'thay-co-tu-te': ['giao-vien-lang-nghe-2026', 'sach-so-tiep-can-2025'],
+  'lang-nghe-cam-xuc': ['giao-vien-lang-nghe-2026', 'upshift-soc-trang']
+};

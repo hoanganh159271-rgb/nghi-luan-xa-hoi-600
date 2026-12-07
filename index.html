@@ -13,7 +13,7 @@
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#xuong-viet"><span class="brand-mark" aria-hidden="true">N</span><span>Xưởng Nghị luận</span></a>
+      <a class="brand" href="#xuong-viet"><span class="brand-mark" aria-hidden="true">N</span><span>Xưởng nghị luận</span></a>
       <nav class="site-nav" aria-label="Điều hướng chính">
         <a data-view="xuong-viet" href="#xuong-viet">Xưởng viết</a>
         <a data-view="dan-chung" href="#dan-chung">Kho dẫn chứng</a>
@@ -24,62 +24,97 @@
 
   <main id="main" tabindex="-1">
     <section id="view-xuong-viet" class="app-view" aria-labelledby="workshop-title">
-      <div class="hero">
-        <div class="wrap hero-inner">
-          <div>
+      <div class="wrap hero">
+        <div class="hero-inner">
+          <div class="hero-copy">
             <p class="hero-tag">Luyện viết THPT</p>
             <h1 id="workshop-title">Nghị luận xã hội <em>600 chữ</em></h1>
-            <p>Đi từ đọc đề đến bản sửa với dẫn chứng có nguồn, câu hỏi gợi mở và bảng tự rà bài.</p>
-            <button class="button button-amber" type="button" data-action="jump-editor">Tiếp tục viết</button>
+            <p>Chọn đề có nguồn, lập luận bằng dẫn chứng và tự rà từng bản viết.</p>
+            <div class="inline-actions hero-actions">
+              <button class="button button-amber" type="button" data-action="jump-editor" id="write-entry">Bắt đầu viết</button>
+              <button class="button hero-secondary" type="button" data-action="choose-prompt">Chọn đề luyện</button>
+            </div>
           </div>
-          <div class="hero-note">
-            <p class="eyebrow">Đề đang luyện</p>
-            <p class="hero-topic" id="hero-topic"></p>
-            <div class="hero-meter" id="hero-meter"></div>
-            <p id="hero-progress" class="hero-progress"></p>
-          </div>
+          <picture class="cover-art" aria-hidden="true">
+            <source media="(min-width: 701px)" srcset="./assets/ban-viet.webp" type="image/webp">
+            <img alt="" width="960" height="458" decoding="async">
+          </picture>
         </div>
       </div>
 
       <div class="wrap workspace" id="workspace">
-        <div class="stage-bar" id="stage-bar" role="group" aria-label="Các bước luyện viết"></div>
-        <div class="workspace-grid">
-          <aside class="surface guide-panel" aria-labelledby="guide-title" id="guide"></aside>
-          <article class="surface writing-panel" aria-labelledby="editor-title">
-            <div class="panel-heading">
-              <div><p class="eyebrow">Bản nháp của bạn</p><h2 id="editor-title">Viết bài</h2></div>
-              <span id="save-status" class="save-status" role="status">Sẵn sàng lưu</span>
-            </div>
-            <div class="prompt-box">
-              <div class="prompt-controls"><label for="prompt-select">Đề luyện</label><select id="prompt-select"></select></div>
-              <div id="custom-prompt-wrap" hidden><label for="custom-prompt">Đề của bạn</label><textarea id="custom-prompt" rows="2" maxlength="2500" placeholder="Nhập yêu cầu của đề bạn muốn luyện"></textarea></div>
+        <div class="surface session">
+          <div class="session-prompt">
+            <label for="prompt-select">Đề đang luyện</label>
+            <select id="prompt-select"></select>
+            <div id="custom-prompt-wrap" hidden><label for="custom-prompt">Đề của bạn</label><textarea id="custom-prompt" rows="2" maxlength="2500" placeholder="Nhập yêu cầu của đề bạn muốn luyện"></textarea></div>
+            <details id="prompt-details" open>
+              <summary>Yêu cầu và nguồn đề</summary>
               <p id="prompt-task"></p>
               <div id="prompt-source" class="source-meta"></div>
+            </details>
+          </div>
+          <div class="session-progress">
+            <span class="eyebrow">Tiến độ tự rà</span>
+            <div class="stage-meter" id="hero-meter" aria-hidden="true"></div>
+            <p id="hero-progress"></p>
+          </div>
+        </div>
+        <div class="mobile-switch" id="work-pane-switch" role="group" aria-label="Khu vực làm bài">
+          <button type="button" data-action="work-pane" data-id="write" aria-pressed="true" aria-controls="writing-panel">Bài viết</button>
+          <button type="button" data-action="work-pane" data-id="guide" aria-pressed="false" aria-controls="guide">Hướng dẫn</button>
+        </div>
+        <div id="writing-workspace" data-pane="write">
+          <div class="stage-bar" id="stage-bar" role="group" aria-label="Các bước luyện viết"></div>
+          <div class="workspace-grid">
+          <article class="surface writing-panel" id="writing-panel" aria-labelledby="editor-title">
+            <div class="panel-heading">
+              <h2 id="editor-title">Bản nháp</h2>
+              <button type="button" class="button button-small" data-action="focus-editor">Viết tập trung</button>
             </div>
             <details id="essay-outline" class="essay-outline">
               <summary>Dàn ý và thang điểm</summary>
               <div id="outline-content"></div>
             </details>
-            <div class="editor-tools">
-              <label for="draft">Bài viết</label>
-              <div class="timer-controls"><span id="timer-display" aria-label="Thời gian còn lại">40:00</span><button id="timer-toggle" class="button button-small" type="button">Bấm giờ</button><button id="timer-reset" type="button" class="text-button" aria-label="Đặt lại đồng hồ">Đặt lại</button></div>
+            <div id="draft-slot">
+              <div id="draft-pad">
+                <div class="editor-tools">
+                  <label for="draft">Bài viết</label>
+                  <div class="timer-controls"><span id="timer-display" aria-label="Thời gian còn lại">40:00</span><button id="timer-toggle" class="button button-small" type="button">Bấm giờ</button><button id="timer-reset" type="button" class="text-button" aria-label="Đặt lại đồng hồ">Đặt lại</button></div>
+                </div>
+                <textarea id="draft" rows="13" maxlength="30000" placeholder="Nêu quan điểm của bạn, sau đó triển khai từng luận điểm bằng lí lẽ và dẫn chứng." spellcheck="false"></textarea>
+                <div class="word-meter">
+                  <div><strong id="word-count">0 chữ</strong><span id="word-description"></span></div>
+                  <progress id="draft-progress" value="0" max="600" aria-label="Tiến độ tới mốc luyện 600 chữ"></progress>
+                </div>
+              </div>
             </div>
-            <textarea id="draft" rows="17" maxlength="30000" placeholder="Nêu quan điểm của bạn, sau đó triển khai từng luận điểm bằng lí lẽ và dẫn chứng." spellcheck="false"></textarea>
             <div class="editor-foot">
-              <div><strong id="word-count">0 chữ</strong><span id="word-description"></span></div>
-              <div class="inline-actions"><button class="button button-small" type="button" data-action="versions">So sánh bản sửa</button><button class="button button-small" type="button" data-action="download-draft">Tải bài viết</button></div>
+              <button class="button button-primary button-small" type="button" data-action="review-editor">Rà nhanh bản nháp</button>
+              <button class="button button-small" type="button" data-action="versions">So sánh bản sửa</button>
+              <button class="button button-small" type="button" data-action="download-draft">Tải bài viết</button>
             </div>
+            <span id="save-status" class="save-status draft-save" role="status">Sẵn sàng lưu</span>
             <p class="editor-note">Bài luyện có thể triển khai đến khoảng 1.000 chữ khi cần. Trong phòng thi, căn dung lượng theo yêu cầu của đề.</p>
           </article>
-
+          <aside class="surface guide-panel" aria-labelledby="guide-title" id="guide"></aside>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="view-dan-chung" class="app-view archive-view" aria-labelledby="evidence-title" hidden>
       <div class="wrap">
-        <div class="archive-head"><div><p class="eyebrow">Từ dữ kiện đến lập luận</p><h1 id="evidence-title">Kho dẫn chứng</h1><p>Đọc dữ kiện gốc, xem cách vận dụng và kiểm tra giới hạn trước khi đưa vào bài.</p></div></div>
-        <div class="archive-tools surface"><label for="evidence-search">Tìm dẫn chứng</label><input type="search" id="evidence-search" placeholder="Tìm theo chủ đề, tên, dữ kiện"><div id="evidence-filters" class="filter-row" role="group" aria-label="Lọc chủ đề"></div></div>
+        <div class="archive-head"><h1 id="evidence-title">Kho dẫn chứng</h1><p>Chọn dữ kiện có nguồn và xem cách phân tích cho luận điểm của mình.</p></div>
+        <div class="archive-tools surface">
+          <div class="search-field"><label for="evidence-search">Tìm dẫn chứng</label><input type="search" id="evidence-search" placeholder="Tìm theo chủ đề, tên hoặc dữ kiện"></div>
+          <div id="evidence-scope" class="filter-row scope-row" role="group" aria-label="Dẫn chứng theo đề đang luyện">
+            <button class="button button-small" type="button" data-action="evidence-scope" data-id="all" aria-pressed="true">Tất cả</button>
+            <button class="button button-small" type="button" data-action="evidence-scope" data-id="suggested" aria-pressed="false">Gợi ý theo đề</button>
+            <button class="button button-small" type="button" data-action="evidence-scope" data-id="saved" aria-pressed="false">Đã lưu <span id="evidence-saved-count">0</span></button>
+          </div>
+          <div id="evidence-filters" class="filter-row" role="group" aria-label="Lọc chủ đề"></div>
+        </div>
         <p class="result-count" id="evidence-count" role="status"></p>
         <div class="archive-grid" id="evidence-list"></div>
       </div>
@@ -87,16 +122,34 @@
 
     <section id="view-thu-vien" class="app-view archive-view" aria-labelledby="library-title" hidden>
       <div class="wrap">
-        <div class="archive-head"><div><p class="eyebrow">Đề thi và bài đọc</p><h1 id="library-title">Thư viện nguồn</h1><p>Chọn đề thật để luyện hoặc đọc bài tham khảo tại nguồn với câu hỏi định hướng.</p></div></div>
-        <h2 class="section-label">Đề luyện có nguồn</h2><div class="archive-grid" id="library-prompts"></div>
-        <h2 class="section-label">Bài đọc và bài tham khảo</h2><div class="archive-grid" id="library-readings"></div>
-        <h2 class="section-label">Tài liệu hướng dẫn cách viết</h2><div class="archive-grid" id="library-skills"></div>
+        <div class="archive-head"><h1 id="library-title">Thư viện nguồn</h1><p>Chọn đề thật, đọc bài tham khảo và tra hướng dẫn viết ở nơi đăng gốc.</p></div>
+        <div class="archive-tools surface">
+          <div class="search-field"><label for="library-search">Tìm trong thư viện</label><input type="search" id="library-search" placeholder="Tìm tên đề, chủ đề hoặc nơi đăng"></div>
+          <div id="library-filter" class="filter-row scope-row" role="group" aria-label="Loại tài liệu">
+            <button class="button button-small" type="button" data-action="library-filter" data-id="all" aria-pressed="true">Tất cả</button>
+            <button class="button button-small" type="button" data-action="library-filter" data-id="prompts" aria-pressed="false">Đề luyện</button>
+            <button class="button button-small" type="button" data-action="library-filter" data-id="readings" aria-pressed="false">Bài đọc</button>
+            <button class="button button-small" type="button" data-action="library-filter" data-id="skills" aria-pressed="false">Kỹ năng viết</button>
+          </div>
+        </div>
+        <p id="library-count" class="result-count" role="status"></p>
+        <section id="library-section-prompts" aria-labelledby="library-label-prompts"><h2 class="section-label" id="library-label-prompts">Đề luyện có nguồn</h2><div class="archive-grid" id="library-prompts"></div></section>
+        <section id="library-section-readings" aria-labelledby="library-label-readings"><h2 class="section-label" id="library-label-readings">Bài đọc và bài tham khảo</h2><div class="archive-grid" id="library-readings"></div></section>
+        <section id="library-section-skills" aria-labelledby="library-label-skills"><h2 class="section-label" id="library-label-skills">Tài liệu hướng dẫn cách viết</h2><div class="archive-grid" id="library-skills"></div></section>
       </div>
     </section>
   </main>
 
   <footer class="site-footer"><div class="wrap footer-inner"><span>Xưởng Nghị luận</span><div class="inline-actions"><button type="button" class="text-button" data-action="export">Sao lưu bài viết</button><button type="button" class="text-button" data-action="import">Nhập bản sao lưu</button></div></div></footer>
   <input id="backup-input" type="file" accept=".json,application/json" hidden>
+  <dialog id="focus-dialog" class="focus-dialog" aria-labelledby="focus-title">
+    <div class="dialog-head"><div><h2 id="focus-title">Viết tập trung</h2><p class="source-meta" id="focus-prompt"></p><span id="focus-save-status" class="save-status" role="status">Sẵn sàng lưu</span></div><form method="dialog"><button class="button" type="submit">Thoát tập trung</button></form></div>
+    <div id="focus-slot"></div>
+  </dialog>
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <div class="dialog-head"><h2 id="review-title">Rà nhanh bản nháp</h2><form method="dialog"><button class="button" type="submit">Đóng</button></form></div>
+    <div id="review-body"></div>
+  </dialog>
   <dialog id="versions-dialog" aria-labelledby="versions-title">
     <div class="dialog-head"><div><p class="eyebrow">Bản nháp và bản sửa</p><h2 id="versions-title">So sánh phiên bản</h2></div><form method="dialog"><button class="button" type="submit">Đóng</button></form></div>
     <div id="versions-body"></div>
@@ -108,6 +161,8 @@
   <script src="./data/evidence.js" defer></script>
   <script src="./data/skills.js" defer></script>
   <script src="./data/rubrics.js" defer></script>
+  <script src="./editor-review.js" defer></script>
+  <script src="./draft-store.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
